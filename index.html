@@ -60,3 +60,193 @@
         .animate-bounce-subtle {
             animation: bounce-subtle 2s infinite;
         }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- 頂部進度條 -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-300 via-pink-300 to-amber-200 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- 右下角音效控制按鈕 (解決瀏覽器自動播放聲音限制) -->
+    <button id="audio-toggle-btn" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-2.5 bg-white/85 backdrop-blur-md border border-stone-200 rounded-full shadow-lg text-sm font-medium text-stone-700 hover:bg-white transition-all active:scale-95">
+        <span id="audio-icon">🔇</span>
+        <span id="audio-text">開啟影片聲音</span>
+    </button>
+
+    <!-- 主容器：每一區塊皆佔滿整個螢幕視窗 (100vw x 100dvh) -->
+    <main class="w-full">
+
+        <!-- 標題與引言 (全屏開場頁) -->
+        <header class="fullscreen-section flex flex-col items-center justify-center text-center space-y-3 px-4 bg-[#f4f1ea] fade-in-section is-visible">
+            <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-stone-500">Chapter 23 • 2026</p>
+            <h1 class="text-3xl sm:text-5xl font-semibold tracking-wide text-stone-800">
+                Happy Birthday
+            </h1>
+            <p class="text-sm sm:text-base text-stone-500 pt-1">願你所願皆所得，恭喜傲嬌小公主 23 歲啦</p>
+            <div class="pt-8 flex justify-center text-stone-400 animate-bounce-subtle">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </header>
+
+        <!-- 1. 第一張圖片：IMG_2298.jpeg (佔滿整個網頁頁面) -->
+        <section class="fullscreen-section fade-in-section bg-[#f4f1ea]">
+            <img 
+                src="IMG_2298.jpeg" 
+                alt="Happy 23rd Birthday" 
+                class="w-full h-full object-cover object-center block"
+                onerror="this.src='https://placehold.co/1920x1080/f0ece1/57534e?text=IMG_2298.jpeg+%E8%AB%8B%E6%94%BE%E7%BD%AE%E6%96%BC%E5%90%8C%E4%B8%80%E8%B3%87%E6%96%99%E5%A4%BE'"
+            >
+        </section>
+
+        <!-- 2. 第一支影片：信封打開動畫 (佔滿整個網頁頁面) -->
+        <section class="fullscreen-section fade-in-section bg-black group">
+            <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
+                <span class="text-xs tracking-widest uppercase text-stone-700 bg-white/75 backdrop-blur-sm px-2.5 py-1 rounded-full">01 / A Letter For You</span>
+                <span class="video-status text-xs text-stone-700 bg-white/75 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span> 滑動自動播放
+                </span>
+            </div>
+            <!-- 請將 src="letter.mp4" 替換為你實際的信封影片檔名 -->
+            <video 
+                class="auto-play-video w-full h-full object-cover object-center block bg-stone-100" 
+                src="letter.mp4" 
+                playsinline 
+                muted 
+                loop 
+                controls
+                preload="metadata">
+                你的瀏覽器不支援播放影片。
+            </video>
+        </section>
+
+        <!-- 3. 第二支影片：生日祝福影片 (佔滿整個網頁頁面) -->
+        <section class="fullscreen-section fade-in-section bg-black group">
+            <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
+                <span class="text-xs tracking-widest uppercase text-stone-700 bg-white/75 backdrop-blur-sm px-2.5 py-1 rounded-full">02 / Birthday Message</span>
+                <span class="video-status text-xs text-stone-700 bg-white/75 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span> 滑動自動播放
+                </span>
+            </div>
+            <!-- 請將 src="message.mp4" 替換為你實際的祝福影片檔名 -->
+            <video 
+                class="auto-play-video w-full h-full object-cover object-center block bg-stone-100" 
+                src="message.mp4" 
+                playsinline 
+                muted 
+                loop 
+                controls
+                preload="metadata">
+                你的瀏覽器不支援播放影片。
+            </video>
+        </section>
+
+        <!-- 4. 最後一張圖片：IMG_2323.jpeg (佔滿整個網頁頁面) -->
+        <section class="fullscreen-section fade-in-section bg-[#f4f1ea]">
+            <img 
+                src="IMG_2323.jpeg" 
+                alt="The story of Alvin - Main Character" 
+                class="w-full h-full object-cover object-center block"
+                onerror="this.src='https://placehold.co/1920x1080/f0ece1/57534e?text=IMG_2323.jpeg+%E8%AB%8B%E6%94%BE%E7%BD%AE%E6%96%BC%E5%90%8C%E4%B8%80%E8%B3%87%E6%96%99%E5%A4%BE'"
+            >
+        </section>
+
+        <!-- 頁尾祝福 (全屏結尾頁) -->
+        <footer class="fullscreen-section flex flex-col items-center justify-center text-center px-4 space-y-2 bg-[#f4f1ea] fade-in-section">
+            <p class="text-stone-600 text-base sm:text-lg tracking-widest">I will always be here for you ★</p>
+            <p class="text-stone-400 text-xs sm:text-sm">2026 • Made with love</p>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const videos = document.querySelectorAll('.auto-play-video');
+            const sections = document.querySelectorAll('.fade-in-section');
+            const progressBar = document.getElementById('scroll-progress');
+            const audioToggleBtn = document.getElementById('audio-toggle-btn');
+            const audioIcon = document.getElementById('audio-icon');
+            const audioText = document.getElementById('audio-text');
+
+            let isMuted = true;
+
+            // 1. 捲動進度條
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = `${scrollPercent}%`;
+            }, { passive: true });
+
+            // 2. 區塊淡入動畫 (IntersectionObserver)
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            sections.forEach(section => sectionObserver.observe(section));
+
+            // 3. 影片滑到自動播放 / 滑開自動暫停
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+                    const statusBadge = video.closest('section').querySelector('.video-status');
+
+                    if (entry.isIntersecting) {
+                        // 嘗試自動播放
+                        const playPromise = video.play();
+                        if (playPromise !== undefined) {
+                            playPromise.then(() => {
+                                if (statusBadge) {
+                                    statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 播放中`;
+                                }
+                            }).catch(error => {
+                                console.log('自動播放需要使用者互動:', error);
+                            });
+                        }
+                    } else {
+                        // 離開畫面自動暫停，避免聲音重疊
+                        video.pause();
+                        if (statusBadge) {
+                            statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-stone-300"></span> 已暫停`;
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.45 // 當影片有 45% 進入畫面時觸發播放
+            });
+
+            videos.forEach(video => videoObserver.observe(video));
+
+            // 4. 全域音效切換按鈕（一鍵開啟所有影片聲音）
+            audioToggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                videos.forEach(video => {
+                    video.muted = isMuted;
+                });
+
+                if (isMuted) {
+                    audioIcon.textContent = '🔇';
+                    audioText.textContent = '開啟影片聲音';
+                } else {
+                    audioIcon.textContent = '🔊';
+                    audioText.textContent = '靜音影片';
+                    // 順便確保目前正在畫面中的影片播放出來
+                    videos.forEach(video => {
+                        const rect = video.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            video.play().catch(() => {});
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
